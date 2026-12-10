@@ -1,0 +1,561 @@
+
+/* ===== CÀI ĐẶT CHUNG ===== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Quicksand', sans-serif;
+    background: linear-gradient(135deg, #ffe5ef, #eee5ff, #fff0dc);
+    min-height: 100vh;
+    color: #74566a;
+    overflow-x: hidden;
+}
+
+button, input {
+    font-family: inherit;
+}
+
+.screen {
+    display: none;
+    min-height: 100vh;
+    width: 100%;
+    padding: 35px 18px;
+    justify-content: center;
+    align-items: center;
+}
+
+.screen.active {
+    display: flex;
+    animation: fadeIn 0.7s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* ===== STICKER TRANG TRÍ ===== */
+
+.decoration {
+    position: fixed;
+    z-index: 0;
+    font-size: 35px;
+    animation: float 3s ease-in-out infinite;
+    pointer-events: none;
+}
+
+.deco1 { top: 10%; left: 7%; }
+.deco2 { top: 17%; right: 9%; animation-delay: 0.5s; }
+.deco3 { bottom: 12%; left: 8%; animation-delay: 1s; }
+.deco4 { bottom: 18%; right: 8%; animation-delay: 1.5s; }
+.deco5 { top: 48%; right: 4%; animation-delay: 0.8s; }
+
+@keyframes float {
+    0%, 100% { transform: translateY(0) rotate(-5deg); }
+    50% { transform: translateY(-15px) rotate(8deg); }
+}
+
+
+/* ===== THẺ CHÍNH ===== */
+
+.main-card {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 470px;
+    padding: 40px 32px;
+    text-align: center;
+    background: rgba(255,255,255,0.91);
+    border: 3px solid white;
+    border-radius: 35px;
+    box-shadow: 0 15px 45px rgba(184, 129, 164, 0.2);
+}
+
+.character {
+    font-size: 65px;
+    margin-bottom: 12px;
+    animation: float 3s ease-in-out infinite;
+}
+
+.small-title {
+    color: #d98aaa;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+}
+
+.main-card h1 {
+    color: #df83a8;
+    font-size: 34px;
+    font-weight: 800;
+    margin-bottom: 15px;
+}
+
+.description {
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 25px;
+    color: #927b8b;
+}
+
+input {
+    width: 100%;
+    padding: 15px;
+    border: 2px solid #f4c5d9;
+    border-radius: 17px;
+    outline: none;
+    background: #fff8fb;
+    color: #795b6e;
+    font-size: 14px;
+    text-align: center;
+    margin-bottom: 16px;
+    transition: 0.3s;
+}
+
+input:focus {
+    border-color: #df83a8;
+    box-shadow: 0 0 10px #f6d2e2;
+}
+
+.main-button {
+    border: none;
+    border-radius: 18px;
+    padding: 15px 25px;
+    width: 100%;
+    background: linear-gradient(135deg, #f3a7c4, #c5a6ed);
+    color: white;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 6px 15px rgba(194, 139, 179, 0.2);
+    transition: 0.25s;
+}
+
+.main-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(194, 139, 179, 0.3);
+}
+
+.main-button:active {
+    transform: scale(0.97);
+}
+
+.footer-text {
+    margin-top: 25px;
+    font-size: 12px;
+    color: #c49bb0;
+}
+
+.error {
+    color: #e36d82;
+    font-size: 13px;
+    min-height: 20px;
+    margin-bottom: 8px;
+}
+
+
+/* ===== CÂU HỎI ===== */
+
+.quiz-card {
+    max-width: 520px;
+}
+
+.progress-area {
+    margin: 20px 0;
+    text-align: left;
+    font-size: 12px;
+    font-weight: 700;
+    color: #ac8bc4;
+}
+
+.progress-bar {
+    height: 9px;
+    background: #f1e8f6;
+    border-radius: 20px;
+    margin-top: 8px;
+    overflow: hidden;
+}
+
+.progress {
+    width: 33.33%;
+    height: 100%;
+    background: linear-gradient(90deg, #f3a7c4, #bba0eb);
+    border-radius: 20px;
+    transition: width 0.4s;
+}
+
+.quiz-card h2 {
+    font-size: 19px;
+    line-height: 1.5;
+    margin: 20px 0;
+    color: #866a9e;
+}
+
+.answers {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.answer-button {
+    padding: 15px 10px;
+    border: 2px solid #e9d8f5;
+    background: #faf6ff;
+    border-radius: 15px;
+    color: #80668e;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.answer-button:hover:not(:disabled) {
+    background: #f5e9ff;
+    transform: translateY(-2px);
+}
+
+.answer-button.correct {
+    background: #d9f5df;
+    border-color: #83c998;
+    color: #408451;
+}
+
+.answer-button.wrong {
+    background: #ffe0e5;
+    border-color: #ee9ba9;
+    color: #bd596b;
+}
+
+.answer-button:disabled {
+    cursor: default;
+}
+
+#quiz-feedback {
+    min-height: 28px;
+    margin: 16px 0 8px;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.hidden {
+    display: none !important;
+}
+
+
+/* ===== PHONG BÌ ===== */
+
+.gift-card {
+    max-width: 480px;
+}
+
+.envelope-area {
+    display: flex;
+    justify-content: center;
+    padding: 35px 0;
+}
+
+.envelope {
+    position: relative;
+    width: 230px;
+    height: 155px;
+    background: #f5a9c5;
+    border-radius: 5px;
+    box-shadow: 0 10px 25px #e8bfd2;
+}
+
+.envelope-back {
+    position: absolute;
+    inset: 0;
+    background: #ed8eb2;
+    border-radius: 5px;
+}
+
+.letter-inside {
+    position: absolute;
+    background: #fffaf0;
+    width: 180px;
+    height: 130px;
+    left: 25px;
+    top: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 35px;
+    border-radius: 5px;
+    transition: transform 1s ease;
+    z-index: 2;
+}
+
+.envelope-front {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 100%;
+    background: #f4b5cd;
+    clip-path: polygon(0 0, 50% 58%, 100% 0, 100% 100%, 0 100%);
+    z-index: 3;
+}
+
+.envelope-flap {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: #df83a8;
+    clip-path: polygon(0 0, 100% 0, 50% 58%);
+    transform-origin: top;
+    transition: transform 0.8s ease;
+    z-index: 4;
+}
+
+.envelope-heart {
+    position: absolute;
+    top: 52px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #fff5fa;
+    font-size: 27px;
+    z-index: 5;
+}
+
+.envelope.open .envelope-flap {
+    transform: rotateX(180deg);
+    z-index: 1;
+}
+
+.envelope.open .letter-inside {
+    transform: translateY(-105px);
+}
+
+
+/* ===== LÁ THƯ ===== */
+
+#letter-screen {
+    align-items: flex-start;
+    padding: 35px 15px;
+}
+
+.letter-paper {
+    position: relative;
+    width: 100%;
+    max-width: 850px;
+    padding: 50px 55px;
+    background: #fffdf8;
+    border: 9px solid #f8dce7;
+    outline: 2px dashed #e8a9c2;
+    outline-offset: -18px;
+    border-radius: 18px;
+    box-shadow: 0 15px 40px rgba(155, 112, 135, 0.18);
+}
+
+.letter-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.letter-header span {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    color: #d58aab;
+}
+
+.letter-header h1 {
+    font-size: 39px;
+    color: #d77da2;
+    margin: 15px 0;
+}
+
+.letter-header p {
+    color: #9e8292;
+    font-size: 14px;
+}
+
+.intro-message {
+    max-width: 650px;
+    margin: 0 auto 45px;
+    text-align: center;
+    font-size: 15px;
+    line-height: 1.9;
+    color: #8d7182;
+}
+
+.memory-row {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    margin: 45px 0;
+}
+
+.memory-row.reverse {
+    flex-direction: row-reverse;
+}
+
+.memory-image {
+    width: 48%;
+    flex-shrink: 0;
+    padding: 9px;
+    background: white;
+    border: 1px solid #f1d7e3;
+    border-radius: 13px;
+    box-shadow: 0 5px 16px rgba(185, 139, 159, 0.15);
+    transform: rotate(-2deg);
+}
+
+.memory-row.reverse .memory-image {
+    transform: rotate(2deg);
+}
+
+.memory-image img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 7px;
+}
+
+.memory-text {
+    flex: 1;
+}
+
+.memory-number {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #d18aaa;
+    font-weight: 800;
+}
+
+.memory-text h2 {
+    font-size: 20px;
+    margin: 12px 0;
+    color: #cb7e9d;
+}
+
+.memory-text p {
+    font-size: 13px;
+    line-height: 1.9;
+    color: #927b89;
+}
+
+.final-message {
+    margin-top: 60px;
+    padding: 30px 20px;
+    text-align: center;
+    background: #fff0f5;
+    border-radius: 20px;
+}
+
+.final-message .character {
+    font-size: 45px;
+}
+
+.final-message h2 {
+    color: #d77da2;
+    margin: 15px 0;
+}
+
+.final-message p {
+    line-height: 1.9;
+    font-size: 14px;
+}
+
+.final-message h1 {
+    margin-top: 25px;
+    font-size: 27px;
+    color: #d77da2;
+}
+
+.signature {
+    color: #c27d9c;
+    font-weight: 800;
+    margin-top: 8px;
+}
+
+.letter-footer {
+    margin-top: 35px;
+    text-align: center;
+    color: #d69ab4;
+    font-size: 12px;
+}
+
+
+/* ===== RESPONSIVE: ĐIỆN THOẠI ===== */
+
+@media (max-width: 600px) {
+
+    .screen {
+        padding: 22px 14px;
+    }
+
+    .main-card {
+        padding: 30px 20px;
+        border-radius: 27px;
+    }
+
+    .main-card h1 {
+        font-size: 28px;
+    }
+
+    .character {
+        font-size: 53px;
+    }
+
+    .decoration {
+        font-size: 24px;
+    }
+
+    .letter-paper {
+        padding: 40px 25px;
+        border-width: 6px;
+    }
+
+    .letter-header h1 {
+        font-size: 30px;
+    }
+
+    .memory-row,
+    .memory-row.reverse {
+        flex-direction: column;
+        gap: 18px;
+        align-items: stretch;
+        margin: 38px 0;
+    }
+
+    .memory-image {
+        width: 100%;
+        max-width: 400px;
+        margin: auto;
+    }
+
+    .memory-text {
+        width: 100%;
+        text-align: center;
+    }
+
+    .answers {
+        gap: 9px;
+    }
+
+    .answer-button {
+        font-size: 12px;
+        padding: 13px 6px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}

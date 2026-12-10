@@ -1,0 +1,194 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Little Surprise ♡</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Sticker trang trí -->
+    <div class="decoration deco1">♡</div>
+    <div class="decoration deco2">⭐</div>
+    <div class="decoration deco3">🌷</div>
+    <div class="decoration deco4">🎀</div>
+    <div class="decoration deco5">☁️</div>
+
+    <!-- MÀN HÌNH 1: NHẬP MẬT MÃ -->
+    <section id="password-screen" class="screen active">
+        <div class="main-card">
+            <div class="character">🐰</div>
+
+            <p class="small-title">Hớt tìn mua thiệp gòi</p>
+            <h1>ghéccc ♡</h1>
+
+            <p class="description">
+                Giỏi nhập sai ê cho i bụi luon.
+                Xíiiiiii
+            </p>
+
+            <input
+                type="password"
+                id="password-input"
+                placeholder="Nhập mật mã bí mật..."
+            >
+
+            <p id="password-error" class="error"></p>
+
+            <button class="main-button" onclick="checkPassword()">
+                bấm để tiếp tục ♡
+            </button>
+
+            <p class="footer-text"> hong yeu ♡</p>
+        </div>
+    </section>
+
+
+    <!-- MÀN HÌNH 2: 3 CÂU HỎI -->
+    <section id="quiz-screen" class="screen">
+        <div class="main-card quiz-card">
+            <div class="character">🧸</div>
+
+            <p class="small-title">Câu hỏi siu khó</p>
+            <h1>Sai thì mai thu quà ♡</h1>
+
+            <div class="progress-area">
+                <span id="question-number">Câu 1/3</span>
+                <div class="progress-bar">
+                    <div id="progress" class="progress"></div>
+                </div>
+            </div>
+
+            <h2 id="question-text"></h2>
+
+            <div id="answers" class="answers"></div>
+
+            <p id="quiz-feedback"></p>
+
+            <button id="next-button" class="main-button hidden"
+                onclick="nextQuestion()">
+                Câu tiếp theo →
+            </button>
+
+            <p class="footer-text">Đố làm được câu lày ⭐</p>
+        </div>
+    </section>
+
+
+    <!-- MÀN HÌNH 3: PHONG BÌ -->
+    <section id="gift-screen" class="screen">
+        <div class="main-card gift-card">
+            <div class="character">🐻</div>
+
+            <p class="small-title">Ng eo toy hịn quá i</p>
+            <h1>Hớt gòi ♡</h1>
+
+            <p class="description">
+                Trả lời xong là hớt gòi thoát ê :))
+            </p>
+
+            <div class="envelope-area">
+                <div id="envelope" class="envelope">
+                    <div class="envelope-back"></div>
+                    <div class="letter-inside">💌</div>
+                    <div class="envelope-front"></div>
+                    <div class="envelope-flap"></div>
+                    <div class="envelope-heart">♥</div>
+                </div>
+            </div>
+
+            <button id="open-letter-button" class="main-button"
+                onclick="openLetter()">
+                Bấm để thoát ♡
+            </button>
+        </div>
+    </section>
+
+
+    <!-- MÀN HÌNH 4: LÁ THƯ -->
+    <section id="letter-screen" class="screen">
+        <div class="letter-paper">
+
+            <div class="letter-header">
+                <span>🎀 quà bonus 🎀</span>
+                <h1>Gửi em .... ♡</h1>
+                <p>Gửi đến 1 con nhợn !</p>
+            </div>
+
+            <div class="intro-message">
+                <p>
+                    xem i xong mai cho thịt 💗
+                </p>
+            </div>
+
+            <!-- KỶ NIỆM 1: ẢNH TRÁI - CHỮ PHẢI -->
+            <div class="memory-row">
+                <div class="memory-image">
+                    <img src="images/photo1.jpg" alt="Kỷ niệm 1">
+                </div>
+                <div class="memory-text">
+                    <span class="memory-number">01 · OUR MEMORY</span>
+                    <h2>Beautiful moment ♡</h2>
+                    <p>
+                        [Viết lời nhắn đầu tiên của bạn ở đây.
+                        Có thể kể về một kỷ niệm đáng nhớ.]
+                    </p>
+                </div>
+            </div>
+
+            <!-- KỶ NIỆM 2: ẢNH PHẢI - CHỮ TRÁI -->
+            <div class="memory-row reverse">
+                <div class="memory-image">
+                    <img src="images/photo2.jpg" alt="Kỷ niệm 2">
+                </div>
+                <div class="memory-text">
+                    <span class="memory-number">02 · SWEET MOMENT</span>
+                    <h2>Little happiness 🌷</h2>
+                    <p>
+                        [Viết lời nhắn thứ hai ở đây.
+                        Một điều bạn muốn người ấy luôn nhớ.]
+                    </p>
+                </div>
+            </div>
+
+            <!-- KỶ NIỆM 3: ẢNH TRÁI - CHỮ PHẢI -->
+            <div class="memory-row">
+                <div class="memory-image">
+                    <img src="images/photo3.jpg" alt="Kỷ niệm 3">
+                </div>
+                <div class="memory-text">
+                    <span class="memory-number">03 · SPECIAL DAY</span>
+                    <h2>Forever memories ✨</h2>
+                    <p>
+                        [Viết lời nhắn thứ ba ở đây.
+                        Gửi gắm những điều tốt đẹp nhất.]
+                    </p>
+                </div>
+            </div>
+
+            <div class="final-message">
+                <div class="character">🐰💗🐻</div>
+                <h2>One last thing...</h2>
+                <p>
+                    Mong rằng mỗi ngày của bạn đều có thật nhiều
+                    niềm vui, tiếng cười và những điều tuyệt vời.
+                </p>
+                <h1>With love, ♡</h1>
+                <p class="signature">[Nguoi yeu cua iem ]</p>
+            </div>
+
+            <div class="letter-footer">
+               Năm sau hum có âu ♡
+            </div>
+
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
