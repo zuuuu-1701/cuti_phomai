@@ -9,36 +9,36 @@ const SECRET_PASSWORD = "191223";
 // Chỉnh sửa 3 câu hỏi và đáp án tại đây
 const questions = [
     {
-        question: "Câu hỏi số 1: Bạn muốn thay bằng câu hỏi gì?",
+        question: "Lí do toi yêu em là gì?",
         answers: [
-            "A. Đáp án thứ nhất",
-            "B. Đáp án thứ hai",
-            "C. Đáp án thứ ba",
-            "D. Đáp án thứ tư"
+            "A. Vì tui mê em",
+            "B. Vì tui mê thịt em",
+            "C. Vì em thik tui nên tui thik lại",
+            "D. Lí do mà cả hai đều bít"
         ],
         correct: 0
     },
 
     {
-        question: "Câu hỏi số 2: Bạn muốn thay bằng câu hỏi gì?",
+        question: "em có mê ... của tui khum ?",
         answers: [
-            "A. Đáp án thứ nhất",
-            "B. Đáp án thứ hai",
-            "C. Đáp án thứ ba",
-            "D. Đáp án thứ tư"
+            "A. hong thèm",
+            "B. iuuuuu",
+            "C. ... là giề ",
+            "D. cấm 1 năm lun"
         ],
-        correct: 1
+        correct: 0
     },
 
     {
-        question: "Câu hỏi số 3: Bạn muốn thay bằng câu hỏi gì?",
+        question: "Quà sinh nhật của tui, em có thik khum?",
         answers: [
-            "A. Đáp án thứ nhất",
-            "B. Đáp án thứ hai",
-            "C. Đáp án thứ ba",
-            "D. Đáp án thứ tư"
+            "A. thèm vào , xí ",
+            "B. yêu quá i",
+            "C. rụng tứng",
+            "D. mai cho thịt lun hehehe"
         ],
-        correct: 2
+        correct: 3
     }
 ];
 
@@ -101,6 +101,7 @@ document.getElementById("password-input")
 
 let currentQuestion = 0;
 let answered = false;
+let wrongAttempts = 0;
 
 function displayQuestion() {
 
@@ -120,7 +121,7 @@ function displayQuestion() {
     document.getElementById("quiz-feedback").textContent = "";
 
     document.getElementById("next-button").classList.add("hidden");
-
+    wrongAttempts = 0;
     const answerArea = document.getElementById("answers");
 
     answerArea.innerHTML = "";
@@ -145,6 +146,7 @@ function displayQuestion() {
    5. KIỂM TRA ĐÁP ÁN
 =================================== */
 
+
 function checkAnswer(selectedIndex, selectedButton) {
 
     if (answered) return;
@@ -152,7 +154,6 @@ function checkAnswer(selectedIndex, selectedButton) {
     const question = questions[currentQuestion];
 
     const feedback = document.getElementById("quiz-feedback");
-
     const allButtons = document.querySelectorAll(".answer-button");
 
     if (selectedIndex === question.correct) {
@@ -161,7 +162,12 @@ function checkAnswer(selectedIndex, selectedButton) {
 
         selectedButton.classList.add("correct");
 
-        feedback.textContent = "Chính xác rồi! Giỏi quá ♡";
+        // Nếu đã từng trả lời sai
+        if (wrongAttempts > 0) {
+            feedback.textContent = "Dễ thế còn hong làm được 💗";
+        } else {
+            feedback.textContent = "Giỏi hế ♡";
+        }
 
         feedback.style.color = "#55A875";
 
@@ -173,14 +179,28 @@ function checkAnswer(selectedIndex, selectedButton) {
 
     } else {
 
+        wrongAttempts++;
+
         selectedButton.classList.add("wrong");
         selectedButton.disabled = true;
 
-        feedback.textContent = "Chưa đúng mất rồi! Thử đáp án khác nhé 💗";
+        if (wrongAttempts === 1) {
+            feedback.textContent = "Eo ơi yêu thế đấyyyyyy 🥺";
+        } 
+        else if (wrongAttempts === 2) {
+            feedback.textContent = "Chán thế chứ lạiiii 💔";
+        } 
+        else if (wrongAttempts === 3) {
+            feedback.textContent = "Hết yêu toi oifiii 😭";
+        } 
+        else {
+            feedback.textContent = "Sai nữa rồiiii 🥹";
+        }
 
         feedback.style.color = "#DB718B";
     }
 }
+
 
 
 /* ===================================
