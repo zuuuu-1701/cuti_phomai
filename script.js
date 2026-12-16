@@ -4,7 +4,7 @@
 =================================== */
 
 // Bạn thay mật mã tại đây
-const SECRET_PASSWORD = "191223";
+const SECRET_PASSWORD = "191222";
 
 // Chỉnh sửa 3 câu hỏi và đáp án tại đây
 const questions = [
